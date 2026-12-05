@@ -1,0 +1,16 @@
+{
+  "name": "starboard-global",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.1.6",
+    "@fontsource/jost": "^5.3.0",
+    "astro": "^4.16.19"
+  },
+  "type": "module",
+  "private": true
+}

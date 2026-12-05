@@ -1,0 +1,251 @@
+---
+import Base from '../layouts/Base.astro';
+
+const highlights = [
+  { big: 'Since 2011', small: 'Developing and sourcing products for brands' },
+  { big: 'Vetted', small: 'A global network of manufacturers we assess and work with directly' },
+  { big: 'End to end', small: 'From first sample to finished order, delivered' },
+  { big: 'Confidential', small: 'Every inquiry and client relationship, held in strict confidence' },
+];
+
+const services = [
+  {
+    id: 'development', title: 'Product Development',
+    text: 'We take your idea, sketch or existing product and turn it into something a factory can build well and at scale: specifications, materials, packaging, samples and revisions until it’s right.',
+  },
+  {
+    id: 'sourcing', title: 'Global Sourcing',
+    text: 'We find and assess manufacturing partners on quality standards, production capacity and ethical practices, then negotiate on your behalf for pricing and terms that work.',
+  },
+  {
+    id: 'quality', title: 'Quality Control',
+    text: 'We set the standard before production starts and check against it, so problems are caught at the factory, not when the shipment reaches you.',
+  },
+  {
+    id: 'logistics', title: 'Logistics',
+    text: 'We coordinate shipping, customs clearance and delivery, and stay in close contact with every partner so delays are flagged early and your launch dates hold.',
+  },
+];
+
+const steps = [
+  { n: '01', title: 'Brief', text: 'You tell us about the product, your targets for cost and quality, quantities and timing.' },
+  { n: '02', title: 'Source', text: 'We shortlist and vet the right factories, then negotiate quotes and terms.' },
+  { n: '03', title: 'Sample', text: 'We develop samples and refine them with you until they’re approved.' },
+  { n: '04', title: 'Produce', text: 'Production runs to the approved sample, with quality checks along the way.' },
+  { n: '05', title: 'Deliver', text: 'We manage shipping and customs through to delivery.' },
+];
+
+const edge = [
+  { title: 'Market Insight', text: 'Knowledge of market trends from buyers and procurement managers, so the product fits what customers want right now.' },
+  { title: 'Research and Analytics', text: 'Our own research shapes features and specifications before anything goes to a factory.' },
+  { title: 'Competitive Sourcing', text: 'Smart sourcing and careful negotiation protect your margin on every order.' },
+  { title: 'Efficient Delivery', text: 'A streamlined process from sample to shipment gets your product to market faster.' },
+];
+
+const site = 'https://starboardglobal.com';
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site}/#org`,
+  name: 'Starboard Global',
+  url: site,
+  description: 'A product development and sourcing agency serving North American and European companies.',
+  areaServed: ['North America', 'Europe'],
+  knowsAbout: ['Product development', 'Global sourcing', 'Overseas manufacturing', 'Quality control', 'Logistics'],
+  parentOrganization: { '@type': 'Organization', name: 'Starboard', url: 'https://stbd.ai' },
+}];
+const year = new Date().getFullYear();
+---
+<Base
+  title="Starboard Global | Product Development and Sourcing Agency"
+  description="Starboard Global turns your products and ideas into highly scalable solutions: product development, global sourcing, quality control and logistics for North American and European companies."
+  schema={schema}
+>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <svg class="routes" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#5B7BA6" opacity=".35"/></pattern>
+    </defs>
+    <rect width="1200" height="700" fill="url(#dots)"/>
+    <g fill="none" stroke="#9FB6D4" stroke-width="1.5" opacity=".5">
+      <path d="M900 170 Q 1060 170 1130 320"/>
+      <path d="M1130 320 Q 1100 470 950 540"/>
+      <path d="M900 170 Q 820 380 950 540" stroke-dasharray="4 8"/>
+      <path d="M950 540 Q 1080 640 1180 580"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="900" cy="170" r="5"/><circle cx="1130" cy="320" r="6"/>
+      <circle cx="950" cy="540" r="5"/><circle cx="1180" cy="580" r="4"/>
+    </g>
+    <g fill="none" stroke="#fff" opacity=".35">
+      <circle cx="900" cy="170" r="14"/><circle cx="1130" cy="320" r="16"/><circle cx="950" cy="540" r="14"/>
+    </g>
+  </svg>
+
+  <div class="wrap topbar">
+    <a href="/" class="brand" aria-label="Starboard Global home">
+      <img src="/img/starboard-primary-reverse.svg" alt="Starboard" width="180" height="30">
+      <span>Global</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide" href="#services">Services</a>
+      <a class="hide" href="#process">Process</a>
+      <a class="hide" href="#about">About Us</a>
+      <a class="btn btn-light" href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <div class="wrap hero-copy">
+    <p class="label">Starboard Global</p>
+    <h1>A product development and sourcing agency.</h1>
+    <p class="lede">We turn your products and ideas into highly scalable solutions, from first sample to finished order.</p>
+    <p class="serving">Serving North American and European companies</p>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#contact">Start a Conversation</a>
+      <a class="text-link" href="#services">Our Services</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="highlights" aria-label="At a glance">
+    <div class="wrap">
+      <ul>
+        {highlights.map((h) => <li><span class="big">{h.big}</span><span class="small">{h.small}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <p class="kicker">What We Do</p>
+      <h2 class="h2" id="services-title">One partner, from idea to delivery.</h2>
+      <ul class="cards">
+        {services.map((s, i) => (
+          <li class="card" id={s.id}>
+            <span class="card-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <p class="kicker kicker-light">How It Works</p>
+      <h2 class="h2" id="process-title">Five steps, one point of contact.</h2>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li><span class="step-n">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="edge" aria-labelledby="edge-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Our Advantage</p>
+        <h2 class="h2" id="edge-title">We source like sellers, because we are.</h2>
+        <p class="body">We also develop and sell our own consumer brands. So we look at every product the way a seller does: cost, quality, packaging and what it takes to win, on the shelf and online.</p>
+      </div>
+      <ul class="edge-list">
+        {edge.map((e) => <li><h3>{e.title}</h3><p>{e.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">About Us</p>
+        <h2 class="h2" id="about-title">Constant communication. Fully vetted suppliers.</h2>
+      </div>
+      <div>
+        <p class="body">At Starboard Global, we stay in constant contact with our manufacturing partners, so issues are found and fixed quickly and components and assemblies are produced and delivered on time.</p>
+        <p class="body">Your needs are unique. Our team finds a fully vetted, reliable supplier to meet your exact specifications, then manages the relationship so you don’t have to.</p>
+        <p class="body">Starboard Global is part of <a href="https://stbd.ai/since-2002">Starboard</a>, which has worked with hundreds of companies since 2002.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Contact Us</p>
+        <h2 class="h2" id="contact-title">Start a conversation.</h2>
+        <p class="body">Starboard Global is currently accepting a limited number of new clients. Tell us about your company, your product and the scope of work you have in mind.</p>
+        <p class="body">All inquiries are held in strict confidence. We reply the same day we receive your message.</p>
+      </div>
+      <div>
+        <div class="contact-done" id="contact-done" tabindex="-1" hidden>
+          <h3 id="done-title">Thank you.</h3>
+          <p>We got your message and will be in touch very soon.</p>
+        </div>
+        <form class="contact" id="contact-form" novalidate>
+          <div class="fields">
+            <label>Full name<input name="name" type="text" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label><span>Company <span class="opt">(optional)</span></span><input name="company" type="text" autocomplete="organization"></label>
+          <label>Tell us about your product<textarea name="message" rows="5" required></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          <button type="submit" class="btn btn-dark">Send</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <a href="/" class="brand brand-foot" aria-label="Starboard Global home">
+      <img src="/img/starboard-primary-reverse.svg" alt="Starboard" width="150" height="25">
+      <span>Global</span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <div class="foot-legal">
+      <p>A <a href="https://stbd.ai/since-2002">Starboard</a> company</p>
+      <p>©2018–{year} Starboard Global. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const cf = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('form-status') as HTMLParagraphElement;
+  cf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(cf);
+    if (!fd.get('name') || !fd.get('email') || !fd.get('message')) { status.textContent = 'Please add your name, email and a short note.'; return; }
+    status.textContent = 'Sending...';
+    const btn = cf.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', body: fd });
+      if (!res.ok) throw new Error();
+      const first = String(fd.get('name') || '').trim().split(/\s+/)[0];
+      (document.getElementById('done-title') as HTMLElement).textContent = first ? `Thank you, ${first}.` : 'Thank you.';
+      const done = document.getElementById('contact-done') as HTMLDivElement;
+      cf.hidden = true;
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+    } catch {
+      status.textContent = 'Sorry, that didn’t go through. Please try again in a moment.';
+      btn.disabled = false;
+    }
+  });
+</script>
+</Base>
