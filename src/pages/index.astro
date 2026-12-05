@@ -64,25 +64,7 @@ const year = new Date().getFullYear();
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hero" id="top">
-  <svg class="routes" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#5B7BA6" opacity=".35"/></pattern>
-    </defs>
-    <rect width="1200" height="700" fill="url(#dots)"/>
-    <g fill="none" stroke="#9FB6D4" stroke-width="1.5" opacity=".5">
-      <path d="M900 170 Q 1060 170 1130 320"/>
-      <path d="M1130 320 Q 1100 470 950 540"/>
-      <path d="M900 170 Q 820 380 950 540" stroke-dasharray="4 8"/>
-      <path d="M950 540 Q 1080 640 1180 580"/>
-    </g>
-    <g fill="#fff">
-      <circle cx="900" cy="170" r="5"/><circle cx="1130" cy="320" r="6"/>
-      <circle cx="950" cy="540" r="5"/><circle cx="1180" cy="580" r="4"/>
-    </g>
-    <g fill="none" stroke="#fff" opacity=".35">
-      <circle cx="900" cy="170" r="14"/><circle cx="1130" cy="320" r="16"/><circle cx="950" cy="540" r="14"/>
-    </g>
-  </svg>
+  <div class="map" aria-hidden="true"><img src="/img/world-routes.svg" alt="" width="1600" height="596" fetchpriority="high"></div>
 
   <div class="wrap topbar">
     <a href="/" class="brand" aria-label="Starboard Global home">
